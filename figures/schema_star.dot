@@ -1,0 +1,18 @@
+digraph star {
+graph [rankdir=LR, nodesep=0.08, ranksep=0.3, fontname="Helvetica", fontsize=14, labelloc=t, label="(a) Star schema  (7 tables)", dpi=300];
+node [fontname="Helvetica", fontsize=10, margin="0.08,0.04"];
+edge [arrowsize=0.6, color="#555555"];
+"dim_cashier" [label="dim_cashier\n4 col." shape=box style=filled fillcolor="#f2f2f2"];
+"dim_date" [label="dim_date\n10 col." shape=box style=filled fillcolor="#f2f2f2"];
+"dim_product" [label="dim_product\n11 col." shape=box style=filled fillcolor="#f2f2f2"];
+"dim_store" [label="dim_store\n2 col." shape=box style=filled fillcolor="#f2f2f2"];
+"dim_tax_group" [label="dim_tax_group\n3 col." shape=box style=filled fillcolor="#f2f2f2"];
+"dim_time" [label="dim_time\n3 col." shape=box style=filled fillcolor="#f2f2f2"];
+"fact_sales" [label="fact_sales\n12 col." shape=box style="filled,bold" fillcolor="#404040" fontcolor=white];
+"fact_sales" -> "dim_cashier";
+"fact_sales" -> "dim_date";
+"fact_sales" -> "dim_product";
+"fact_sales" -> "dim_store";
+"fact_sales" -> "dim_tax_group";
+"fact_sales" -> "dim_time";
+}

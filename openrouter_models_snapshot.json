@@ -1,0 +1,1079 @@
+{
+ "retrieved": "2026-11-27",
+ "source": "https://openrouter.ai/api/v1/models",
+ "data": [
+  {
+   "id": "openai/gpt-6.2-sol",
+   "canonical_slug": "openai/gpt-6.2-sol-20261117",
+   "hugging_face_id": null,
+   "name": "OpenAI: GPT-6.2 Sol",
+   "created": 1794938371,
+   "description": "GPT-6.2 Sol is an upgrade to GPT-6.1 Sol from OpenAI, positioned below the flagship GPT-6.2 Astra in the GPT-6.2 series. It is an efficient, versatile model for everyday work, suited...",
+   "context_length": 1050000,
+   "architecture": {
+    "modality": "text+image+file->text",
+    "input_modalities": [
+     "file",
+     "image",
+     "text"
+    ],
+    "output_modalities": [
+     "text"
+    ],
+    "tokenizer": "GPT",
+    "instruct_type": null
+   },
+   "pricing": {
+    "prompt": "0.000002",
+    "completion": "0.00001",
+    "web_search": "0.01",
+    "input_cache_read": "0.0000001",
+    "input_cache_write": "0.0000025",
+    "overrides": [
+     {
+      "min_prompt_tokens": 272000,
+      "prompt": "0.000004",
+      "completion": "0.000015",
+      "input_cache_read": "0.0000002",
+      "input_cache_write": "0.000005"
+     }
+    ]
+   },
+   "top_provider": {
+    "context_length": 1050000,
+    "max_completion_tokens": 128000,
+    "is_moderated": true
+   },
+   "per_request_limits": null,
+   "supported_parameters": [
+    "include_reasoning",
+    "max_completion_tokens",
+    "max_tokens",
+    "reasoning",
+    "reasoning_effort",
+    "response_format",
+    "seed",
+    "structured_outputs",
+    "tool_choice",
+    "tools",
+    "verbosity"
+   ],
+   "default_parameters": {},
+   "supported_voices": null,
+   "knowledge_cutoff": null,
+   "expiration_date": null,
+   "links": {
+    "details": "/api/v1/models/openai/gpt-6.2-sol-20261117/endpoints"
+   },
+   "endpoints": [
+    "/api/v1/chat/completions",
+    "/api/v1/completions",
+    "/api/v1/messages",
+    "/api/v1/responses"
+   ],
+   "benchmarks": {
+    "design_arena": [],
+    "artificial_analysis": {
+     "intelligence_index": 57.3,
+     "coding_index": null,
+     "agentic_index": null,
+     "finance_and_accounting_index": 57.2,
+     "strategy_and_ops_index": 59.4,
+     "legal_index": 55,
+     "healthcare_and_medical_index": 53.3,
+     "engineering_index": 61.2,
+     "economics_index": 57.4,
+     "cyber_index": 37.7,
+     "openness_index": null,
+     "multilingual_index": null,
+     "decision_index": null
+    }
+   },
+   "reasoning": {
+    "mandatory": true,
+    "default_enabled": true,
+    "supported_efforts": [
+     "max",
+     "xhigh",
+     "high",
+     "medium",
+     "low"
+    ],
+    "default_effort": "medium"
+   }
+  },
+  {
+   "id": "google/gemini-4-hydrogen",
+   "canonical_slug": "google/gemini-4-hydrogen-20261112",
+   "hugging_face_id": null,
+   "name": "Google: Gemini 4 Hydrogen",
+   "created": 1794506460,
+   "description": "Gemini 4 Hydrogen is the high-efficiency workhorse model of the Gemini 4 family from Google, built for high-throughput agentic workflows, coding and multi-model routing at lower cost and latency than...",
+   "context_length": 1048576,
+   "architecture": {
+    "modality": "text+image+file+audio+video->text",
+    "input_modalities": [
+     "audio",
+     "file",
+     "image",
+     "text",
+     "video"
+    ],
+    "output_modalities": [
+     "text"
+    ],
+    "tokenizer": "Gemini",
+    "instruct_type": null
+   },
+   "pricing": {
+    "prompt": "0.0000015",
+    "completion": "0.0000075",
+    "image": "0.0000015",
+    "audio": "0.0000015",
+    "input_audio_cache": "0.000000075",
+    "web_search": "0.014",
+    "internal_reasoning": "0.0000075",
+    "input_cache_read": "0.000000075",
+    "input_cache_write": "0.0000000833333333333333"
+   },
+   "top_provider": {
+    "context_length": 1048576,
+    "max_completion_tokens": 943718,
+    "is_moderated": false
+   },
+   "per_request_limits": null,
+   "supported_parameters": [
+    "include_reasoning",
+    "max_tokens",
+    "reasoning",
+    "reasoning_effort",
+    "response_format",
+    "seed",
+    "stop",
+    "structured_outputs",
+    "temperature",
+    "tool_choice",
+    "tools",
+    "top_p"
+   ],
+   "default_parameters": {
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "repetition_penalty": null
+   },
+   "supported_voices": null,
+   "knowledge_cutoff": null,
+   "expiration_date": null,
+   "links": {
+    "details": "/api/v1/models/google/gemini-4-hydrogen-20261112/endpoints"
+   },
+   "endpoints": [
+    "/api/v1/chat/completions",
+    "/api/v1/completions",
+    "/api/v1/messages",
+    "/api/v1/responses"
+   ],
+   "benchmarks": {
+    "design_arena": [
+     {
+      "arena": "agents",
+      "category": "codetovideo",
+      "elo": 1309,
+      "win_rate": 68.2,
+      "rank": 4
+     },
+     {
+      "arena": "agents",
+      "category": "mobileapps",
+      "elo": 1275,
+      "win_rate": 57.9,
+      "rank": 5
+     },
+     {
+      "arena": "agents",
+      "category": "pdf",
+      "elo": 1266,
+      "win_rate": 61.3,
+      "rank": 8
+     },
+     {
+      "arena": "models",
+      "category": "3d",
+      "elo": 1400,
+      "win_rate": 66.5,
+      "rank": 8
+     },
+     {
+      "arena": "models",
+      "category": "asciiart",
+      "elo": 1454,
+      "win_rate": 73,
+      "rank": 1
+     },
+     {
+      "arena": "models",
+      "category": "codecategories",
+      "elo": 1388,
+      "win_rate": 56,
+      "rank": 12
+     },
+     {
+      "arena": "models",
+      "category": "dataviz",
+      "elo": 1289,
+      "win_rate": 55,
+      "rank": 19
+     },
+     {
+      "arena": "models",
+      "category": "gamedev",
+      "elo": 1338,
+      "win_rate": 52.4,
+      "rank": 12
+     },
+     {
+      "arena": "models",
+      "category": "uicomponent",
+      "elo": 1328,
+      "win_rate": 53.5,
+      "rank": 12
+     },
+     {
+      "arena": "models",
+      "category": "website",
+      "elo": 1374,
+      "win_rate": 58.1,
+      "rank": 9
+     }
+    ],
+    "artificial_analysis": {
+     "intelligence_index": 54.1,
+     "coding_index": null,
+     "agentic_index": null,
+     "finance_and_accounting_index": 58.1,
+     "strategy_and_ops_index": 57.7,
+     "legal_index": 56.7,
+     "healthcare_and_medical_index": 53.3,
+     "engineering_index": 60.2,
+     "economics_index": 55,
+     "cyber_index": null,
+     "openness_index": null,
+     "multilingual_index": null,
+     "decision_index": null
+    }
+   },
+   "reasoning": {
+    "mandatory": true,
+    "supported_efforts": [
+     "xhigh",
+     "high",
+     "medium",
+     "low"
+    ],
+    "default_effort": "medium"
+   }
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "canonical_slug": "anthropic/claude-haiku-5.5-20261007",
+   "hugging_face_id": null,
+   "name": "Anthropic: Claude Haiku 5.5",
+   "created": 1791397883,
+   "description": "Claude Haiku 5.5 is Anthropic's small, fast model for high-volume, cost-sensitive work such as summarization, subagents, and browser use. It succeeds Claude Haiku 4.5 with stronger coding, computer use, and...",
+   "context_length": 1000000,
+   "architecture": {
+    "modality": "text+image+file->text",
+    "input_modalities": [
+     "text",
+     "image",
+     "file"
+    ],
+    "output_modalities": [
+     "text"
+    ],
+    "tokenizer": "Claude",
+    "instruct_type": null
+   },
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0.0000005",
+    "web_search": "0.01",
+    "input_cache_read": "0.00000001",
+    "input_cache_write": "0.000000125",
+    "input_cache_write_1h": "0.0000002",
+    "overrides": [
+     {
+      "min_prompt_tokens": 100000,
+      "prompt": "0.0000005",
+      "completion": "0.0000025",
+      "input_cache_read": "0.00000005",
+      "input_cache_write": "0.000000625",
+      "input_cache_write_1h": "0.000001"
+     }
+    ]
+   },
+   "top_provider": {
+    "context_length": 1000000,
+    "max_completion_tokens": 128000,
+    "is_moderated": true
+   },
+   "per_request_limits": null,
+   "supported_parameters": [
+    "include_reasoning",
+    "max_completion_tokens",
+    "max_tokens",
+    "reasoning",
+    "reasoning_effort",
+    "response_format",
+    "stop",
+    "structured_outputs",
+    "tool_choice",
+    "tools",
+    "verbosity"
+   ],
+   "default_parameters": {},
+   "supported_voices": null,
+   "knowledge_cutoff": null,
+   "expiration_date": null,
+   "links": {
+    "details": "/api/v1/models/anthropic/claude-haiku-5.5-20261007/endpoints"
+   },
+   "endpoints": [
+    "/api/v1/chat/completions",
+    "/api/v1/completions",
+    "/api/v1/messages",
+    "/api/v1/responses"
+   ],
+   "benchmarks": {
+    "design_arena": [
+     {
+      "arena": "agents",
+      "category": "pdf",
+      "elo": 1191,
+      "win_rate": 53.3,
+      "rank": 23
+     },
+     {
+      "arena": "models",
+      "category": "3d",
+      "elo": 1304,
+      "win_rate": 54.6,
+      "rank": 18
+     },
+     {
+      "arena": "models",
+      "category": "asciiart",
+      "elo": 1204,
+      "win_rate": 48,
+      "rank": 25
+     },
+     {
+      "arena": "models",
+      "category": "codecategories",
+      "elo": 1335,
+      "win_rate": 50.7,
+      "rank": 24
+     },
+     {
+      "arena": "models",
+      "category": "dataviz",
+      "elo": 1274,
+      "win_rate": 50.6,
+      "rank": 26
+     },
+     {
+      "arena": "models",
+      "category": "gamedev",
+      "elo": 1312,
+      "win_rate": 52.8,
+      "rank": 16
+     },
+     {
+      "arena": "models",
+      "category": "svg",
+      "elo": 1259,
+      "win_rate": 45.2,
+      "rank": 28
+     },
+     {
+      "arena": "models",
+      "category": "uicomponent",
+      "elo": 1262,
+      "win_rate": 49.9,
+      "rank": 36
+     },
+     {
+      "arena": "models",
+      "category": "website",
+      "elo": 1305,
+      "win_rate": 48.5,
+      "rank": 43
+     }
+    ],
+    "artificial_analysis": {
+     "intelligence_index": 36.5,
+     "coding_index": null,
+     "agentic_index": null,
+     "finance_and_accounting_index": 43.6,
+     "strategy_and_ops_index": 39.1,
+     "legal_index": 38.7,
+     "healthcare_and_medical_index": 37.5,
+     "engineering_index": 42.6,
+     "economics_index": 42.7,
+     "cyber_index": null,
+     "openness_index": null,
+     "multilingual_index": null,
+     "decision_index": 76.5
+    }
+   },
+   "reasoning": {
+    "mandatory": false,
+    "supported_efforts": [
+     "max",
+     "xhigh",
+     "high",
+     "medium",
+     "low",
+     "none"
+    ],
+    "default_effort": "medium"
+   }
+  },
+  {
+   "id": "anthropic/claude-sonnet-5.5",
+   "canonical_slug": "anthropic/claude-sonnet-5.5-20260928",
+   "hugging_face_id": null,
+   "name": "Anthropic: Claude Sonnet 5.5",
+   "created": 1790618686,
+   "description": "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features, fixing bugs, and producing...",
+   "context_length": 1000000,
+   "architecture": {
+    "modality": "text+image+file->text",
+    "input_modalities": [
+     "text",
+     "image",
+     "file"
+    ],
+    "output_modalities": [
+     "text"
+    ],
+    "tokenizer": "Claude",
+    "instruct_type": null
+   },
+   "pricing": {
+    "prompt": "0.000002",
+    "completion": "0.00001",
+    "web_search": "0.01",
+    "input_cache_read": "0.0000001",
+    "input_cache_write": "0.0000025",
+    "input_cache_write_1h": "0.000004"
+   },
+   "top_provider": {
+    "context_length": 1000000,
+    "max_completion_tokens": 128000,
+    "is_moderated": true
+   },
+   "per_request_limits": null,
+   "supported_parameters": [
+    "include_reasoning",
+    "max_completion_tokens",
+    "max_tokens",
+    "reasoning",
+    "reasoning_effort",
+    "response_format",
+    "stop",
+    "structured_outputs",
+    "tool_choice",
+    "tools",
+    "verbosity"
+   ],
+   "default_parameters": {},
+   "supported_voices": null,
+   "knowledge_cutoff": null,
+   "expiration_date": null,
+   "links": {
+    "details": "/api/v1/models/anthropic/claude-sonnet-5.5-20260928/endpoints"
+   },
+   "endpoints": [
+    "/api/v1/chat/completions",
+    "/api/v1/completions",
+    "/api/v1/messages",
+    "/api/v1/responses"
+   ],
+   "benchmarks": {
+    "design_arena": [
+     {
+      "arena": "agents",
+      "category": "androidnative",
+      "elo": 1262,
+      "win_rate": 57.9,
+      "rank": 6
+     },
+     {
+      "arena": "agents",
+      "category": "blender3d",
+      "elo": 1231,
+      "win_rate": 59.3,
+      "rank": 3
+     },
+     {
+      "arena": "agents",
+      "category": "codetovideo",
+      "elo": 1318,
+      "win_rate": 70.8,
+      "rank": 3
+     },
+     {
+      "arena": "agents",
+      "category": "fullstack",
+      "elo": 1420,
+      "win_rate": 63,
+      "rank": 3
+     },
+     {
+      "arena": "agents",
+      "category": "mobileapps",
+      "elo": 1258,
+      "win_rate": 57.1,
+      "rank": 7
+     },
+     {
+      "arena": "agents",
+      "category": "pdf",
+      "elo": 1249,
+      "win_rate": 58.5,
+      "rank": 12
+     },
+     {
+      "arena": "agents",
+      "category": "spreadsheet",
+      "elo": 1254,
+      "win_rate": 46.3,
+      "rank": 10
+     },
+     {
+      "arena": "agents",
+      "category": "webapps",
+      "elo": 1291,
+      "win_rate": 59.3,
+      "rank": 5
+     },
+     {
+      "arena": "models",
+      "category": "3d",
+      "elo": 1396,
+      "win_rate": 56.5,
+      "rank": 9
+     },
+     {
+      "arena": "models",
+      "category": "asciiart",
+      "elo": 1405,
+      "win_rate": 71,
+      "rank": 2
+     },
+     {
+      "arena": "models",
+      "category": "codecategories",
+      "elo": 1416,
+      "win_rate": 58,
+      "rank": 6
+     },
+     {
+      "arena": "models",
+      "category": "dataviz",
+      "elo": 1364,
+      "win_rate": 64.6,
+      "rank": 3
+     },
+     {
+      "arena": "models",
+      "category": "gamedev",
+      "elo": 1427,
+      "win_rate": 64.9,
+      "rank": 3
+     },
+     {
+      "arena": "models",
+      "category": "svg",
+      "elo": 1346,
+      "win_rate": 55.5,
+      "rank": 9
+     },
+     {
+      "arena": "models",
+      "category": "uicomponent",
+      "elo": 1373,
+      "win_rate": 62,
+      "rank": 2
+     },
+     {
+      "arena": "models",
+      "category": "website",
+      "elo": 1359,
+      "win_rate": 53.6,
+      "rank": 13
+     }
+    ],
+    "artificial_analysis": {
+     "intelligence_index": 54.7,
+     "coding_index": null,
+     "agentic_index": null,
+     "finance_and_accounting_index": 55.8,
+     "strategy_and_ops_index": 58.1,
+     "legal_index": 52.2,
+     "healthcare_and_medical_index": 54.2,
+     "engineering_index": 58.6,
+     "economics_index": 54.1,
+     "cyber_index": null,
+     "openness_index": null,
+     "multilingual_index": null,
+     "decision_index": null
+    }
+   },
+   "reasoning": {
+    "mandatory": true,
+    "supported_efforts": [
+     "max",
+     "xhigh",
+     "high",
+     "medium",
+     "low"
+    ],
+    "default_effort": "high"
+   }
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "canonical_slug": "openai/gpt-6-luna-20260922",
+   "hugging_face_id": null,
+   "name": "OpenAI: GPT-6 Luna",
+   "created": 1790100786,
+   "description": "GPT-6 Luna is the fast, cost-efficient model in OpenAI's GPT-6 series, positioned below GPT-6 Sol. It is suited for high-volume and latency-sensitive workloads such as chat, classification, and lightweight agentic...",
+   "context_length": 1050000,
+   "architecture": {
+    "modality": "text+image+file->text",
+    "input_modalities": [
+     "file",
+     "image",
+     "text"
+    ],
+    "output_modalities": [
+     "text"
+    ],
+    "tokenizer": "GPT",
+    "instruct_type": null
+   },
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0.0000005",
+    "web_search": "0.01",
+    "input_cache_read": "0.00000001",
+    "input_cache_write": "0.000000125",
+    "overrides": [
+     {
+      "min_prompt_tokens": 272000,
+      "prompt": "0.0000002",
+      "completion": "0.00000075",
+      "input_cache_read": "0.00000002",
+      "input_cache_write": "0.00000025"
+     }
+    ]
+   },
+   "top_provider": {
+    "context_length": 1050000,
+    "max_completion_tokens": 128000,
+    "is_moderated": true
+   },
+   "per_request_limits": null,
+   "supported_parameters": [
+    "include_reasoning",
+    "max_completion_tokens",
+    "max_tokens",
+    "reasoning",
+    "reasoning_effort",
+    "response_format",
+    "seed",
+    "structured_outputs",
+    "tool_choice",
+    "tools",
+    "verbosity"
+   ],
+   "default_parameters": {
+    "temperature": null,
+    "top_p": null,
+    "top_k": null,
+    "frequency_penalty": null,
+    "presence_penalty": null,
+    "repetition_penalty": null
+   },
+   "supported_voices": null,
+   "knowledge_cutoff": null,
+   "expiration_date": null,
+   "links": {
+    "details": "/api/v1/models/openai/gpt-6-luna-20260922/endpoints"
+   },
+   "endpoints": [
+    "/api/v1/chat/completions",
+    "/api/v1/completions",
+    "/api/v1/messages",
+    "/api/v1/responses"
+   ],
+   "benchmarks": {
+    "design_arena": [],
+    "artificial_analysis": {
+     "intelligence_index": 27.9,
+     "coding_index": null,
+     "agentic_index": null,
+     "finance_and_accounting_index": 33.9,
+     "strategy_and_ops_index": 43.2,
+     "legal_index": 32.2,
+     "healthcare_and_medical_index": 34.8,
+     "engineering_index": 33.3,
+     "economics_index": 34.5,
+     "cyber_index": 52.7,
+     "openness_index": null,
+     "multilingual_index": null,
+     "decision_index": 75.7
+    }
+   },
+   "reasoning": {
+    "mandatory": false,
+    "default_enabled": true,
+    "supported_efforts": [
+     "max",
+     "xhigh",
+     "high",
+     "medium",
+     "low",
+     "none"
+    ],
+    "default_effort": "medium"
+   }
+  },
+  {
+   "id": "deepseek/deepseek-v4.1-flash",
+   "canonical_slug": "deepseek/deepseek-v4.1-flash-20260910",
+   "hugging_face_id": "deepseek-ai/DeepSeek-V4.1-Flash",
+   "name": "DeepSeek: DeepSeek V4.1 Flash",
+   "created": 1789021285,
+   "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture. It activates 8B parameters on input and 16B on...",
+   "context_length": 1048576,
+   "architecture": {
+    "modality": "text+image->text",
+    "input_modalities": [
+     "text",
+     "image"
+    ],
+    "output_modalities": [
+     "text"
+    ],
+    "tokenizer": "DeepSeek",
+    "instruct_type": null
+   },
+   "pricing": {
+    "prompt": "0.00000014",
+    "completion": "0.00000042",
+    "input_cache_read": "0.0000000042"
+   },
+   "top_provider": {
+    "context_length": 1048576,
+    "max_completion_tokens": 393216,
+    "is_moderated": false
+   },
+   "per_request_limits": null,
+   "supported_parameters": [
+    "frequency_penalty",
+    "include_reasoning",
+    "logit_bias",
+    "logprobs",
+    "max_tokens",
+    "min_p",
+    "parallel_tool_calls",
+    "presence_penalty",
+    "reasoning",
+    "reasoning_effort",
+    "repetition_penalty",
+    "response_format",
+    "seed",
+    "stop",
+    "structured_outputs",
+    "temperature",
+    "tool_choice",
+    "tools",
+    "top_a",
+    "top_k",
+    "top_logprobs",
+    "top_p"
+   ],
+   "default_parameters": {},
+   "supported_voices": null,
+   "knowledge_cutoff": null,
+   "expiration_date": null,
+   "links": {
+    "details": "/api/v1/models/deepseek/deepseek-v4.1-flash-20260910/endpoints"
+   },
+   "endpoints": [
+    "/api/v1/chat/completions",
+    "/api/v1/completions",
+    "/api/v1/messages",
+    "/api/v1/responses"
+   ],
+   "benchmarks": {
+    "design_arena": [],
+    "artificial_analysis": {
+     "intelligence_index": null,
+     "coding_index": null,
+     "agentic_index": null,
+     "finance_and_accounting_index": null,
+     "strategy_and_ops_index": null,
+     "legal_index": null,
+     "healthcare_and_medical_index": null,
+     "engineering_index": null,
+     "economics_index": null,
+     "cyber_index": 40.8,
+     "openness_index": 44.4,
+     "multilingual_index": null,
+     "decision_index": null
+    }
+   },
+   "reasoning": {
+    "mandatory": false,
+    "default_enabled": true,
+    "supported_efforts": [
+     "max",
+     "high",
+     "low",
+     "none"
+    ],
+    "default_effort": "high"
+   }
+  },
+  {
+   "id": "google/gemini-3.8-flash",
+   "canonical_slug": "google/gemini-3.8-flash-20260902",
+   "hugging_face_id": null,
+   "name": "Google: Gemini 3.8 Flash",
+   "created": 1788362056,
+   "description": "Gemini 3.8 Flash is Google's most intelligent Flash model with significant gains from 3.7 Flash across software engineering, agentic tasks, and multi-step reasoning.",
+   "context_length": 1048576,
+   "architecture": {
+    "modality": "text+image+file+audio+video->text",
+    "input_modalities": [
+     "text",
+     "image",
+     "video",
+     "file",
+     "audio"
+    ],
+    "output_modalities": [
+     "text"
+    ],
+    "tokenizer": "Gemini",
+    "instruct_type": null
+   },
+   "pricing": {
+    "prompt": "0.00000075",
+    "completion": "0.00000375",
+    "image": "0.00000075",
+    "audio": "0.00000075",
+    "input_audio_cache": "0.000000075",
+    "web_search": "0.014",
+    "internal_reasoning": "0.00000375",
+    "input_cache_read": "0.000000075",
+    "input_cache_write": "0.0000000416666666666667"
+   },
+   "top_provider": {
+    "context_length": 1048576,
+    "max_completion_tokens": 65536,
+    "is_moderated": false
+   },
+   "per_request_limits": null,
+   "supported_parameters": [
+    "include_reasoning",
+    "max_tokens",
+    "reasoning",
+    "reasoning_effort",
+    "response_format",
+    "seed",
+    "stop",
+    "structured_outputs",
+    "temperature",
+    "tool_choice",
+    "tools",
+    "top_p"
+   ],
+   "default_parameters": {},
+   "supported_voices": null,
+   "knowledge_cutoff": null,
+   "expiration_date": null,
+   "links": {
+    "details": "/api/v1/models/google/gemini-3.8-flash-20260902/endpoints"
+   },
+   "endpoints": [
+    "/api/v1/chat/completions",
+    "/api/v1/completions",
+    "/api/v1/messages",
+    "/api/v1/responses"
+   ],
+   "benchmarks": {
+    "design_arena": [
+     {
+      "arena": "agents",
+      "category": "androidnative",
+      "elo": 1089,
+      "win_rate": 34.7,
+      "rank": 35
+     },
+     {
+      "arena": "agents",
+      "category": "blender3d",
+      "elo": 1152,
+      "win_rate": 47.8,
+      "rank": 7
+     },
+     {
+      "arena": "agents",
+      "category": "codetovideo",
+      "elo": 1184,
+      "win_rate": 54.3,
+      "rank": 14
+     },
+     {
+      "arena": "agents",
+      "category": "fullstack",
+      "elo": 1288,
+      "win_rate": 47.6,
+      "rank": 16
+     },
+     {
+      "arena": "agents",
+      "category": "godotgamedev",
+      "elo": 1237,
+      "win_rate": 52.4,
+      "rank": 5
+     },
+     {
+      "arena": "agents",
+      "category": "mobileapps",
+      "elo": 1227,
+      "win_rate": 54.3,
+      "rank": 16
+     },
+     {
+      "arena": "agents",
+      "category": "pdf",
+      "elo": 1203,
+      "win_rate": 52.2,
+      "rank": 19
+     },
+     {
+      "arena": "agents",
+      "category": "python-pptxslides",
+      "elo": 1149,
+      "win_rate": 41.1,
+      "rank": 22
+     },
+     {
+      "arena": "agents",
+      "category": "spreadsheet",
+      "elo": 1034,
+      "win_rate": 42.5,
+      "rank": 24
+     },
+     {
+      "arena": "agents",
+      "category": "webapps",
+      "elo": 1206,
+      "win_rate": 45.7,
+      "rank": 18
+     },
+     {
+      "arena": "models",
+      "category": "3d",
+      "elo": 1260,
+      "win_rate": 49.5,
+      "rank": 26
+     },
+     {
+      "arena": "models",
+      "category": "asciiart",
+      "elo": 1265,
+      "win_rate": 52.3,
+      "rank": 12
+     },
+     {
+      "arena": "models",
+      "category": "codecategories",
+      "elo": 1344,
+      "win_rate": 50,
+      "rank": 21
+     },
+     {
+      "arena": "models",
+      "category": "dataviz",
+      "elo": 1270,
+      "win_rate": 52,
+      "rank": 30
+     },
+     {
+      "arena": "models",
+      "category": "gamedev",
+      "elo": 1279,
+      "win_rate": 50.9,
+      "rank": 22
+     },
+     {
+      "arena": "models",
+      "category": "svg",
+      "elo": 1339,
+      "win_rate": 54.8,
+      "rank": 13
+     },
+     {
+      "arena": "models",
+      "category": "uicomponent",
+      "elo": 1297,
+      "win_rate": 52.4,
+      "rank": 19
+     },
+     {
+      "arena": "models",
+      "category": "website",
+      "elo": 1340,
+      "win_rate": 49.5,
+      "rank": 22
+     }
+    ],
+    "artificial_analysis": {
+     "intelligence_index": 30.7,
+     "coding_index": null,
+     "agentic_index": null,
+     "finance_and_accounting_index": 42.4,
+     "strategy_and_ops_index": 47.2,
+     "legal_index": 41.7,
+     "healthcare_and_medical_index": 38.3,
+     "engineering_index": 38.7,
+     "economics_index": 40.1,
+     "cyber_index": 25.1,
+     "openness_index": null,
+     "multilingual_index": null,
+     "decision_index": null
+    }
+   },
+   "reasoning": {
+    "mandatory": true,
+    "default_enabled": true,
+    "supported_efforts": [
+     "high",
+     "medium",
+     "low"
+    ],
+    "default_effort": "medium"
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "_comment": "Copy to models.json and keep only the models you run. Model names change often: copy the exact name from the provider (here: openrouter.ai/models) on the day you run. Every field except name and model is optional. The same settings are used for the test run and the full run.",
+  "models": [
+    {"name": "openai",    "model": "openai/<model-name>",    "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY"},
+    {"name": "anthropic", "model": "anthropic/<model-name>", "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY", "temperature": "none"},
+    {"name": "google",    "model": "google/<model-name>",    "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY"},
+    {"name": "open",      "model": "<org>/<open-weight-model>", "base_url": "https://openrouter.ai/api/v1", "api_key_env": "OPENROUTER_API_KEY",
+     "extra": {}}
+  ]
+}

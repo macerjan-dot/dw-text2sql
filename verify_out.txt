@@ -1,0 +1,20 @@
+all [96.3, 94.0, 93.2] 3780
+anthropic/claude-haiku-5.5 [98.9, 98.3, 97.8] [2, 3, 4]
+anthropic/claude-sonnet-5.5 [99.4, 97.2, 93.3] [1, 5, 12]
+deepseek/deepseek-v4.1-flash [97.8, 87.8, 93.9] [4, 22, 11]
+google/gemini-3.8-flash [98.3, 98.9, 97.8] [3, 2, 4]
+google/gemini-4-hydrogen [97.8, 97.8, 93.9] [4, 4, 11]
+openai/gpt-6-luna [95.6, 91.1, 88.3] [8, 16, 21]
+openai/gpt-6.2-sol [86.7, 86.7, 87.2] [24, 24, 23]
+pairs 420
+star snowflake (10, 0) 0.002
+star datavault (15, 0) 0.0001
+snowflake datavault (12, 7) 0.3593
+Q04 4.8 {0}
+Q36 66.7 {0}
+dv01 fails 30 of which Q04/Q36 27 questions 10
+trunc 1 failed 208
+Counter({'returns_excluded': 103, 'zero_fill': 66, 'schema_linking': 22, 'invalid_sql': 10, 'misc': 4, 'join': 2, 'group_by': 1}) 208
+sol alt 71 sol fails 71
+deepseek sf year 17
+sonnet invalid 10 10

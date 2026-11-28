@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Upute</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Upute</h1>
+</header>
+<h1 id="upute-za-pokretanje-eksperimenta">Upute za pokretanje
+eksperimenta</h1>
+<p>Ovo su upute korak po korak za eksperiment iz rada za WorldCIST’27.
+Na kraju dobiješ tablice s rezultatima za poglavlje 4 i datoteku za
+kodiranje pogrešaka (RQ3).</p>
+<p><strong>Rokovi.</strong> Rad se predaje do <strong>6. 12.
+2026.</strong> Eksperiment bi trebao biti gotov do otprilike 30. 11., da
+ostane vremena za kodiranje pogrešaka i pisanje rezultata.</p>
+<p><strong>Gdje se što radi.</strong> Sve se pokreće iz mape
+<code>worldcist_eksperiment</code> (u njoj je ova datoteka). Naredbe za
+Windows pišu se u PowerShell, a za macOS i Linux u Terminal. Kad se
+naredbe razlikuju, navedene su obje.</p>
+<h2 id="pregled-koraka">Pregled koraka</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Korak</th>
+<th>Što radiš</th>
+<th>Koliko traje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Instaliraš Python i PostgreSQL (ako ih nemaš)</td>
+<td>15 min</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Instaliraš Python pakete i postaviš spajanje na bazu</td>
+<td>5 min</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Napraviš bazu, učitaš podatke i izgradiš tri sheme</td>
+<td>2 min</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Provjeriš referentne upite i napraviš probni prolaz bez modela</td>
+<td>2 min</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Odabereš modele, otvoriš račun, uzmeš API ključ i uplatiš
+kredit</td>
+<td>20–30 min</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Probni prolaz s pravim modelom (9 poziva)</td>
+<td>5 min po modelu</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Puni prolaz (540 poziva po modelu)</td>
+<td>otprilike 30 min do 3 h po modelu</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Izračunaš rezultate</td>
+<td>1 min</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Kodiraš pogreške</td>
+<td>ovisi o broju pogrešaka</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Pošalješ mi rezultate</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Trajanje 7. koraka je gruba procjena. Najviše ovisi o tome koliko
+model razmišlja prije odgovora.</p>
+<h2 id="python-i-postgresql">1. Python i PostgreSQL</h2>
+<h3 id="python-3.10-ili-noviji">Python (3.10 ili noviji)</h3>
+<p>Provjeri imaš li ga:</p>
+<pre><code>python --version        # Windows
+python3 --version       # macOS / Linux</code></pre>
+<p>Ako ga nemaš:</p>
+<ul>
+<li><strong>Windows</strong>: instalacija s <a
+href="https://www.python.org/downloads/">python.org/downloads</a>. Na
+prvom ekranu instalacije označi <strong>“Add python.exe to
+PATH”</strong>.</li>
+<li><strong>macOS</strong>: <code>brew install python</code> ili
+instalacija s python.org.</li>
+<li><strong>Linux</strong>:
+<code>sudo apt install python3 python3-pip python3-venv</code>.</li>
+</ul>
+<p>U ostatku uputa piše <code>python</code>. Na macOS-u i Linuxu umjesto
+toga piši <code>python3</code>.</p>
+<h3 id="postgresql-16-ili-noviji">PostgreSQL (16 ili noviji)</h3>
+<p>Skripte su testirane na PostgreSQL-u 16.15. Ako već imaš PostgreSQL
+16 ili 17, ništa ne instaliraš.</p>
+<p>Provjeri jesu li <code>psql</code> i <code>createdb</code> dostupni
+iz naredbenog retka:</p>
+<pre><code>psql --version</code></pre>
+<p>Na <strong>Windowsu</strong> se uz EDB instalaciju često dogodi da
+<code>psql</code> nije prepoznat. Mapa <code>bin</code> tada nije u
+PATH-u. Za trenutni prozor PowerShella to riješiš ovako (verziju u
+putanji prilagodi svojoj):</p>
+<pre><code>$env:Path += &quot;;C:\Program Files\PostgreSQL\16\bin&quot;</code></pre>
+<h2 id="paketi-i-spajanje-na-bazu">2. Paketi i spajanje na bazu</h2>
+<p>Otvori naredbeni redak u mapi <code>worldcist_eksperiment</code>:</p>
+<ul>
+<li><strong>Windows</strong>: u File Exploreru otvori mapu, desni klik
+na prazno mjesto → <strong>Otvori u terminalu</strong> (ili Shift +
+desni klik → “Open PowerShell window here”).</li>
+<li><strong>macOS / Linux</strong>: <code>cd</code> do mape.</li>
+</ul>
+<h3 id="python-paketi">Python paketi</h3>
+<pre><code>python -m pip install -r requirements.txt</code></pre>
+<p>Instaliraju se <code>psycopg2-binary</code> (spajanje na PostgreSQL),
+<code>openai</code> (klijent kojim se zovu svi modeli, ne samo
+OpenAI-jevi) i <code>pillow</code> (samo za crtanje slike, ne treba za
+eksperiment).</p>
+<h3 id="spajanje-na-bazu">Spajanje na bazu</h3>
+<p>Skripte čitaju standardne PostgreSQL varijable okoline. Najlakše je
+napraviti datoteku s postavkama.</p>
+<p><strong>Windows.</strong> Kopiraj <code>postavke_primjer.ps1</code> u
+<code>postavke.ps1</code>, otvori je u Notepadu, upiši lozinku (i
+kasnije ključeve) i spremi. U svakom novom prozoru PowerShella učitaš je
+ovako:</p>
+<pre><code>. .\postavke.ps1</code></pre>
+<p>Ako PowerShell javi da je pokretanje skripti onemogućeno, jednom
+pokreni
+<code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>. Druga
+mogućnost je da retke iz datoteke kopiraš i zalijepiš u prozor.</p>
+<p><strong>macOS / Linux.</strong> Kopiraj
+<code>postavke_primjer.sh</code> u <code>postavke.sh</code>, upiši
+vrijednosti i u svakom novom prozoru pokreni:</p>
+<pre><code>source postavke.sh</code></pre>
+<p>Postavke vrijede samo u prozoru u kojem si ih učitala. Ako otvoriš
+novi prozor, učitaj ih ponovno.</p>
+<p><code>postavke.ps1</code> i <code>postavke.sh</code> sadrže lozinku i
+API ključeve. Nemoj ih nikome slati, stavljati u repozitorij ni
+prilagati radu.</p>
+<h2 id="baza-podaci-i-tri-sheme">3. Baza, podaci i tri sheme</h2>
+<pre><code>createdb -E UTF8 -T template0 worldcist
+psql -d worldcist -f load_postgres.sql
+psql -d worldcist -f build_warehouses.sql</code></pre>
+<p>Nakon <code>load_postgres.sql</code> mora se ispisati ovo:</p>
+<table>
+<thead>
+<tr class="header">
+<th>tablica</th>
+<th style="text-align: right;">count</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>store</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr class="even">
+<td>cashier</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr class="odd">
+<td>supplier</td>
+<td style="text-align: right;">52</td>
+</tr>
+<tr class="even">
+<td>product</td>
+<td style="text-align: right;">3844</td>
+</tr>
+<tr class="odd">
+<td>receipt</td>
+<td style="text-align: right;">9250</td>
+</tr>
+<tr class="even">
+<td>receipt_line</td>
+<td style="text-align: right;">24575</td>
+</tr>
+</tbody>
+</table>
+<p><code>build_warehouses.sql</code> ispisuje samo nekoliko
+<code>NOTICE</code> poruka i ne smije ispisati nijedan
+<code>ERROR</code>. Gradi sheme <code>star</code>,
+<code>snowflake</code> i <code>datavault</code> (te pomoćnu shemu
+<code>stg</code>).</p>
+<p>Ako baza <code>worldcist</code> već postoji iz nekog ranijeg
+pokušaja, obriši je s <code>dropdb worldcist</code> i kreni ispočetka.
+Skripte uvijek pokreći iz mape paketa, jer
+<code>load_postgres.sql</code> traži podatke u podmapi
+<code>data</code>.</p>
+<h2 id="provjera-i-probni-prolaz-bez-modela">4. Provjera i probni prolaz
+bez modela</h2>
+<h3 id="provjera-referentnih-upita">Provjera referentnih upita</h3>
+<pre><code>python validate_gold.py</code></pre>
+<p>Ispisuje 60 redaka (<code>Q01 simple ok …</code> do
+<code>Q60 hard ok …</code>), zatim prosječan broj spajanja po razini.
+Zadnji redak mora biti:</p>
+<pre><code>questions.json written; ALL CONSISTENT</code></pre>
+<p>Ova skripta napravi i <code>questions.json</code> koji trebaju ostale
+skripte. Ako zadnji redak nije <code>ALL CONSISTENT</code>, stani i
+pošalji mi cijeli ispis.</p>
+<h3 id="probni-prolaz-bez-api-ja">Probni prolaz bez API-ja</h3>
+<p>Ovaj prolaz ne zove nijedan model. Umjesto modela vraća referentne
+upite, pa provjerava cijeli lanac od baze do bodovanja:</p>
+<pre><code>python run_experiment.py --model test --mock gold --reps 1</code></pre>
+<p>Svih 180 redaka mora završiti s <code>correct</code>, a zadnji redak
+je <code>results/test.jsonl: 180 runs saved.</code> (na Windowsu
+<code>results\test.jsonl</code>). Nakon toga obriši probnu datoteku, da
+ne uđe u rezultate:</p>
+<pre><code>Remove-Item results\test.jsonl      # Windows
+rm results/test.jsonl               # macOS / Linux</code></pre>
+<h3 id="provjera-postavki-nova-skripta">Provjera postavki (nova
+skripta)</h3>
+<pre><code>python check_setup.py</code></pre>
+<p>Provjeri Python i pakete, spajanje na bazu, verziju PostgreSQL-a (tu
+verziju upisujemo u 3.5), broj redaka u sve tri sheme,
+<code>questions.json</code>, i ako postoji <code>models.json</code>,
+jesu li postavljeni ključevi. Ne zove nijedan model. Zadnji redak mora
+biti <code>All checks passed.</code></p>
+<p>Ako želiš, pokreni i testove bodovanja (ne trebaju bazu ni ključ):
+<code>python -m pytest tests</code> ili
+<code>python tests/test_core.py</code>.</p>
+<h3 id="neobavezno-uloga-koja-smije-čitati-samo-tri-sheme">Neobavezno:
+uloga koja smije čitati samo tri sheme</h3>
+<pre><code>psql -d worldcist -f reader_role.sql</code></pre>
+<p>Zatim u <code>postavke.ps1</code> / <code>postavke.sh</code>
+otkomentiraj redak s <code>WORLDCIST_READER_ROLE</code>. Svi upiti
+(referentni i generirani) tada se izvršavaju kao uloga koja vidi samo
+sheme <code>star</code>, <code>snowflake</code> i
+<code>datavault</code>, a ne izvorne podatke (<code>pos</code>) ni
+staging (<code>stg</code>). To je dodatna zaštita valjanosti; ako je
+koristiš, napiši mi pa to dodam u 3.5.</p>
+<h2 id="modeli-api-ključevi-i-kredit">5. Modeli, API ključevi i
+kredit</h2>
+<h3 id="koje-modele-odabrati">Koje modele odabrati</h3>
+<p>Za rad trebaju barem tri modela, a bolje četiri:</p>
+<ul>
+<li>dva ili tri komercijalna modela različitih pružatelja,</li>
+<li>barem jedan model s otvorenim težinama (open-weight).</li>
+</ul>
+<p>Prijedlog: jedan OpenAI-jev, jedan Anthropicov i jedan Googleov model
+te jedan otvoreni model. Svi trebaju biti noviji modeli srednje ili
+vrhunske klase, jer recenzenti očekuju aktualne modele.</p>
+<p>Nazivi modela ispod vrijede na dan 21. 11. 2026. Prije pokretanja
+provjeri ih na stranici pružatelja, jer se mijenjaju.</p>
+<p><strong>OpenAI</strong></p>
+<ul>
+<li><code>--model gpt-6.2-sol</code> (ili jači
+<code>gpt-6.2-astra</code>)</li>
+<li><code>--base-url</code> se ne navodi, ključ je u
+<code>OPENAI_API_KEY</code> (to je zadano, pa ni
+<code>--api-key-env</code> ne treba)</li>
+<li>Modeli razmišljaju prije odgovora. <a
+href="https://developers.openai.com/api/docs/models">Popis
+modela</a></li>
+</ul>
+<p><strong>Anthropic</strong></p>
+<ul>
+<li><code>--model claude-sonnet-5-5</code> (ili jači
+<code>claude-opus-5-5</code>)</li>
+<li><code>--base-url https://api.anthropic.com/v1/ --api-key-env ANTHROPIC_API_KEY</code></li>
+<li>Dodaj <code>--temperature none</code>, jer noviji Claude modeli ne
+primaju temperaturu ispod 1. Skripta bi se i sama prilagodila, ali tako
+nema suvišnih odbijenih poziva. <a
+href="https://platform.claude.com/docs/en/api/openai-sdk">Dokumentacija</a></li>
+</ul>
+<p><strong>Google</strong></p>
+<ul>
+<li><code>--model</code> npr. <code>gemini-3.8-flash</code>; točan naziv
+uzmi u Google AI Studiju</li>
+<li><code>--base-url https://generativelanguage.googleapis.com/v1beta/openai/ --api-key-env GEMINI_API_KEY</code></li>
+<li>Ključ se uzima u Google AI Studiju. Modeli Gemini 3 uvijek
+razmišljaju. <a
+href="https://ai.google.dev/gemini-api/docs/openai">Dokumentacija</a></li>
+</ul>
+<p><strong>Otvoreni model preko OpenRoutera</strong></p>
+<ul>
+<li><code>--model</code> npr. <code>deepseek/deepseek-v4-flash</code>
+ili <code>z-ai/glm-5.2</code>; točan naziv kopiraj s <a
+href="https://openrouter.ai/models">openrouter.ai/models</a></li>
+<li><code>--base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY</code></li>
+<li>Primjeri su s <a
+href="https://openrouter.ai/blog/insights/the-open-weight-models-that-matter-june-2026/">OpenRouterovog
+popisa važnih otvorenih modela</a> iz lipnja 2026.</li>
+</ul>
+<p><strong>Najjednostavnije: sve preko OpenRoutera.</strong> Kod <a
+href="https://openrouter.ai/docs/quickstart">OpenRoutera</a> jedan ključ
+i jedan kredit pokrivaju i OpenAI-jeve, Anthropicove i Googleove modele
+i otvorene modele. Tada za svaki model koristiš
+<code>--base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY</code>,
+a samo mijenjaš <code>--model</code> (npr. <code>openai/…</code>,
+<code>anthropic/…</code>, <code>google/…</code>, točne nazive kopiraš s
+openrouter.ai/models). U radu tada napišeš da su modeli pozvani preko
+OpenRoutera.</p>
+<p><strong>Lokalni model (Ollama).</strong> Moguće je, ali samo uz jaku
+grafičku karticu, pa preporučujem OpenRouter. Ako ipak koristiš Ollamu:
+<code>--base-url http://localhost:11434/v1/ --api-key-env NONE</code>.
+Ollama uz manje od 24 GB grafičke memorije koristi kontekst od samo
+4.000 tokena. Upit sa shemom Data Vaulta ima oko 2.500 tokena, pa s
+odgovorom i razmišljanjem lako prijeđe tu granicu, a Ollama tada bez
+upozorenja odreže početak upita. Zato Ollamu pokreni s većim kontekstom,
+npr. <code>OLLAMA_CONTEXT_LENGTH=32000 ollama serve</code> (<a
+href="https://docs.ollama.com/context-length">dokumentacija</a>).</p>
+<h3 id="ključ-i-kredit">Ključ i kredit</h3>
+<p>Kod svakog pružatelja kojeg koristiš:</p>
+<ol type="1">
+<li>Napravi račun i u postavkama računa otvori dio s API ključevima (API
+keys).</li>
+<li>Napravi novi ključ i odmah ga upiši u <code>postavke.ps1</code> ili
+<code>postavke.sh</code>. Ključ se često prikaže samo jednom.</li>
+<li>U dijelu za plaćanje (Billing ili Credits) uplati kredit. Pretplata
+na chat (npr. ChatGPT Plus ili Claude Pro) ne vrijedi za API.</li>
+</ol>
+<h3 id="koliko-će-koštati">Koliko će koštati</h3>
+<p>Po modelu ide otprilike <strong>0,8 milijuna ulaznih tokena</strong>.
+Najveći dio su sheme koje se šalju uz svako pitanje. Izlaznih tokena ima
+malo ako model ne razmišlja, a kod modela koji razmišljaju može ih biti
+i nekoliko puta više od ulaznih.</p>
+<p>Trošak dobiješ formulom: ulaz (u milijunima tokena) × cijena ulaza +
+izlaz (u milijunima tokena) × cijena izlaza. Za primjer, OpenAI za
+<code>gpt-6.2-sol</code> navodi 2 $ za milijun ulaznih i 10 $ za milijun
+izlaznih tokena. Za taj model sam ulaz košta oko 1,6 $, a s
+razmišljanjem je ukupno otprilike 5–20 $. To je procjena. Precizniju
+brojku daje probni prolaz u 6. koraku:</p>
+<blockquote>
+<p>potrošeni tokeni u probnom prolazu (9 poziva) × 60 = potrošnja za
+cijeli model (540 poziva)</p>
+</blockquote>
+<p>Tokene iz probnog prolaza vidiš u tablici <em>Run details</em> nakon
+<code>python analyze.py</code> (vidi 8. korak). Uplati malo više od
+izračuna. Ako kredit nestane usred prolaza, samo nadoplatiš i pokreneš
+istu naredbu.</p>
+<h2 id="probni-prolaz-s-pravim-modelom">6. Probni prolaz s pravim
+modelom</h2>
+<p>Prije punog prolaza pusti svaki model na tri pitanja (po jedno
+jednostavno, srednje i teško), na sve tri sheme, jednom. To je 9
+poziva:</p>
+<pre><code>python run_experiment.py --model gpt-6.2-sol --questions Q01,Q25,Q50 --reps 1</code></pre>
+<p>Primjer za Claude izravno kod Anthropica:</p>
+<pre><code>python run_experiment.py --model claude-sonnet-5-5 --base-url https://api.anthropic.com/v1/ --api-key-env ANTHROPIC_API_KEY --temperature none --questions Q01,Q25,Q50 --reps 1</code></pre>
+<p>Primjer za otvoreni model preko OpenRoutera:</p>
+<pre><code>python run_experiment.py --model deepseek/deepseek-v4-flash --base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY --questions Q01,Q25,Q50 --reps 1</code></pre>
+<p><strong>Što je u redu.</strong> Svaki od 9 redaka završi s
+<code>correct</code>, <code>wrong_result</code>,
+<code>exec_error</code>, <code>timeout</code> ili <code>no_sql</code>.
+To su pravi ishodi, i pogrešni odgovori su dio rezultata.</p>
+<p><strong>Što nije u redu i što napraviti:</strong></p>
+<ul>
+<li><code>api_error</code> u svakom retku: kriv naziv modela, ključ ili
+<code>--base-url</code>, ili nema kredita. Poruka u retku kaže što je
+problem. Nakon 5 neuspjelih poziva zaredom skripta sama stane.</li>
+<li>Gotovo sve je <code>no_sql</code>: otvori
+<code>results/&lt;model&gt;.jsonl</code> (u Notepadu ili VS Codeu) i
+pogledaj polja <code>error</code> i <code>finish_reason</code>. Ako je
+<code>finish_reason</code> jednak <code>"length"</code>, model je
+potrošio sve izlazne tokene na razmišljanje. Obriši datoteku i ponovi s
+<code>--max-tokens 32000</code>.</li>
+<li>Poruke <code>the model does not accept temperature…</code> ili
+<code>…max_completion_tokens…</code> nisu greška. Skripta se prilagodi
+modelu i zapiše što je stvarno poslano.</li>
+</ul>
+<p><strong>Važno: iste postavke za sve pozive jednog modela.</strong>
+Probni prolaz se računa u puni prolaz: tih 9 poziva se kasnije ne
+ponavlja. To je u redu samo ako u punom prolazu koristiš potpuno istu
+naredbu, bez <code>--questions</code> i s <code>--reps 3</code>. Ako
+mijenjaš bilo koju postavku (<code>--max-tokens</code>,
+<code>--temperature</code>, <code>--extra</code>), najprije obriši
+<code>results/&lt;model&gt;.jsonl</code>.</p>
+<h2 id="puni-prolaz">7. Puni prolaz</h2>
+<p>Za svaki model ista naredba kao u probnom prolazu, samo bez
+<code>--questions</code> i <code>--reps</code>. Zadano je 3 ponavljanja,
+pa je to 60 pitanja × 3 sheme × 3 ponavljanja = 540 poziva. Svaki model
+pokrećeš posebnom naredbom.</p>
+<p>OpenAI:</p>
+<pre><code>python run_experiment.py --model gpt-6.2-sol</code></pre>
+<p>Claude izravno kod Anthropica:</p>
+<pre><code>python run_experiment.py --model claude-sonnet-5-5 --base-url https://api.anthropic.com/v1/ --api-key-env ANTHROPIC_API_KEY --temperature none</code></pre>
+<p>Otvoreni model preko OpenRoutera:</p>
+<pre><code>python run_experiment.py --model deepseek/deepseek-v4-flash --base-url https://openrouter.ai/api/v1 --api-key-env OPENROUTER_API_KEY</code></pre>
+<p>Na što paziti:</p>
+<ul>
+<li>Svaki model zapisuje svoju datoteku
+<code>results/&lt;model&gt;.jsonl</code>. Više modela možeš pustiti
+istovremeno, svaki u svojem prozoru (u svakom učitaj postavke).</li>
+<li>Prolaz možeš prekinuti s <strong>Ctrl + C</strong>. Ista naredba
+kasnije nastavlja tamo gdje je stala. Isto vrijedi ako se računalo ugasi
+ili izgubi internet.</li>
+<li>Isključi spavanje računala dok traje prolaz (Windows: Postavke →
+Sustav → Napajanje i baterija).</li>
+<li>Kad naiđe na ograničenje broja poziva (rate limit), skripta sama
+čeka i pokuša ponovno.</li>
+<li>Na kraju piše
+<code>results/&lt;model&gt;.jsonl: 540 runs saved.</code> Ako piše i
+<code>… calls failed at the API and were not saved</code>, pokreni istu
+naredbu još jednom, dok ne dobiješ 540.</li>
+</ul>
+<p><strong>Svi modeli jednom naredbom (novo).</strong> Kopiraj
+<code>models.example.json</code> u <code>models.json</code>, upiši točne
+nazive modela (i po potrebi <code>temperature</code>,
+<code>max_tokens</code>, <code>extra</code>) i pokreni:</p>
+<pre><code>python run_all.py --test      # probni prolaz, 9 poziva po modelu
+python run_all.py             # puni prolaz, 540 poziva po modelu
+python run_all.py --only anthropic   # samo jedan model iz popisa</code></pre>
+<p><code>run_all.py</code> za svaki model pokreće
+<code>run_experiment.py</code> s istim postavkama u probnom i punom
+prolazu, pa ne možeš slučajno promijeniti neku postavku između njih.
+<code>python run_all.py --dry-run</code> samo ispiše naredbe.
+<code>models.json</code> ne stavljaj u repozitorij.</p>
+<p><strong>Razmišljanje (reasoning).</strong> Modele pokreni s njihovim
+zadanim postavkama razmišljanja. Ako baš želiš promijeniti razinu,
+skripta prima <code>--extra reasoning_effort=low</code> (ili
+<code>medium</code>, <code>high</code>). Tada to moraš navesti u radu i
+koristiti istu postavku za sve pozive tog modela.</p>
+<h2 id="rezultati">8. Rezultati</h2>
+<pre><code>python analyze.py</code></pre>
+<p>Napravi dvije datoteke:</p>
+<ul>
+<li><code>results_tables.md</code>: sve tablice za poglavlje 4 (točnost
+po modelu i shemi, po razini, po broju spajanja, ishodi, McNemarov test,
+stabilnost ponavljanja, točnost po pitanju) te tablicu <em>Run
+details</em>. U toj tablici je naziv modela koji je vratio pružatelj,
+poslane postavke, datumi pokretanja i potrošeni tokeni. To ide u
+poglavlje 3.4.</li>
+<li><code>errors_for_coding.csv</code>: svi neuspjeli pokušaji, za 9.
+korak.</li>
+</ul>
+<p><strong>Kontrola.</strong> U prvoj tablici stupac
+<code>n per variant</code> mora za svaki model biti <strong>180</strong>
+(60 pitanja × 3 ponavljanja). Ako je manje, neki pozivi nisu uspjeli.
+Pokreni ponovno naredbu iz 7. koraka za taj model pa opet
+<code>python analyze.py</code>.</p>
+<p><strong>Dodatna statistika (novo).</strong> Nakon
+<code>analyze.py</code> pokreni:</p>
+<pre><code>python stats.py</code></pre>
+<p>Napravi dvije datoteke:</p>
+<ul>
+<li><code>results_stats.md</code>: točnost s 95 % intervalima
+pouzdanosti (bootstrap po pitanjima), McNemarov test za svaki model
+posebno i zajedno (b, c, točna p i usporedba s 0,05/3), logistička
+regresija GEE (shema i model kao prediktori, grupiranje po pitanju) koja
+ne pretpostavlja neovisnost modela na istom pitanju, točnost po modelu i
+razini, broj odgovora odrezanih ograničenjem izlaza i stabilnost
+ponavljanja. GEE treba <code>pandas</code> i <code>statsmodels</code>
+(<code>python -m pip install pandas statsmodels</code>); bez njih se
+samo taj dio preskoči.</li>
+<li><code>paper_tables.md</code>: Tablice 3–6 točno u obliku iz
+rada.</li>
+</ul>
+<p>Kad kodiraš pogreške, pokreni
+<code>python stats.py --coded errors_coded.csv</code> (ili
+<code>.xlsx</code>, uz <code>python -m pip install openpyxl</code>), pa
+Tablica 6 dobije i ručne kategorije. Skripta javi ako je neka kategorija
+krivo upisana.</p>
+<p><code>analyze.py</code> možeš pokrenuti kad god želiš, i dok neki
+modeli još nisu gotovi. Uvijek računa iz svega što je u mapi
+<code>results</code>.</p>
+<h2 id="kodiranje-pogrešaka-rq3">9. Kodiranje pogrešaka (RQ3)</h2>
+<h3 id="otvaranje-datoteke">Otvaranje datoteke</h3>
+<p>U Excelu nemoj otvarati <code>errors_for_coding.csv</code> dvoklikom,
+jer hrvatski Excel očekuje točku-zarez pa sve ode u jedan stupac.
+Umjesto toga:</p>
+<p>Excel → <strong>Podaci</strong> → <strong>Iz teksta/CSV-a</strong> →
+odaberi datoteku → podrijetlo datoteke <strong>65001: Unicode
+(UTF-8)</strong>, graničnik <strong>zarez</strong> →
+<strong>Učitaj</strong>.</p>
+<p>Može i u LibreOffice Calcu ili Google Sheetsu. Kodiranu datoteku
+možeš spremiti kao <code>.xlsx</code>, ja je mogu pročitati.</p>
+<p>U svakom retku su model, shema, pitanje, ishod, poruka o pogrešci,
+tekst pitanja, upit koji je model napisao (<code>sql</code>) i
+referentni upit (<code>gold_sql</code>). U zadnji stupac,
+<code>error_category</code>, upisuješ jednu kategoriju.</p>
+<h3 id="kategorije">Kategorije</h3>
+<p>Kategorije su iz rada (prema Pourrezi i Rafieiju, uz dvije za
+skladišta). Ako ih promijeniš, javi mi, da uskladim tekst u 3.5.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Upiši</th>
+<th>Kada</th>
+<th>Primjer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>schema_linking</code></td>
+<td>Kriva ili nepostojeća tablica ili stupac, kriva mjera ili kriva
+vrijednost u filtru</td>
+<td>Zbraja <code>cost_amount</code> umjesto <code>sales_amount</code>;
+traži stupac <code>store</code> koji ne postoji; filtrira
+<code>'Store1'</code> umjesto <code>'Store 1'</code></td>
+</tr>
+<tr class="even">
+<td><code>join</code></td>
+<td>Nedostaje spajanje, kriv uvjet spajanja ili spajanje po krivom
+ključu</td>
+<td>Spaja proizvode samo po šifri, a ista šifra postoji u obje trgovine;
+nedostaje uvjet spajanja pa nastane Kartezijev produkt</td>
+</tr>
+<tr class="odd">
+<td><code>group_by</code></td>
+<td>Krivo grupiranje</td>
+<td>Grupira po nazivu blagajnika kad treba po trgovini i blagajniku;
+nedostaje stupac u GROUP BY</td>
+</tr>
+<tr class="even">
+<td><code>nesting</code></td>
+<td>Pogreška u podupitu, CTE-u, prozorskoj funkciji ili skupovnoj
+operaciji</td>
+<td>Rangira preko svih trgovina umjesto unutar svake trgovine; kriva
+usporedba s prosjekom u podupitu</td>
+</tr>
+<tr class="odd">
+<td><code>invalid_sql</code></td>
+<td>Upit se ne može izvršiti zbog samog SQL-a, a ne zbog sheme</td>
+<td>Sintaksna greška; nepostojeća funkcija; nespojivi tipovi</td>
+</tr>
+<tr class="even">
+<td><code>fan_out</code></td>
+<td>Dvostruko brojanje jer je spajanje na krivoj razini detalja
+(granulaciji)</td>
+<td>Broji stavke računa umjesto računa; zbraja iznos nakon spajanja koje
+umnoži retke</td>
+</tr>
+<tr class="odd">
+<td><code>hierarchy_level</code></td>
+<td>Kriva razina hijerarhije dimenzije</td>
+<td>Mjesec bez godine pa se zbroji i siječanj 2025.; kvartal umjesto
+mjeseca; tip dobavljača umjesto dobavljača</td>
+</tr>
+<tr class="even">
+<td><code>misc</code></td>
+<td>Sve ostalo</td>
+<td>Krivi broj ili redoslijed stupaca; krivo zaokruživanje; kriv LIMIT;
+pogrešno shvaćeno pitanje; model nije vratio SQL</td>
+</tr>
+</tbody>
+</table>
+<p>Pomoć pri kodiranju:</p>
+<ul>
+<li><code>exec_error</code> sa <code>sqlstate</code> 42P01 ili 42703
+(poruka <em>relation … does not exist</em> ili <em>column … does not
+exist</em>) je gotovo uvijek <code>schema_linking</code>, a 42601
+(<em>syntax error</em>) je <code>invalid_sql</code>.</li>
+<li><code>timeout</code> je najčešće <code>join</code>, jer nedostaje
+uvjet spajanja.</li>
+<li>Ako je u retku više pogrešaka, upiši onu koja prva čini odgovor
+pogrešnim.</li>
+<li>Tri ponavljanja istog modela, sheme i pitanja često imaju isti SQL.
+Sortiraj po <code>model</code>, <code>variant</code>, <code>qid</code>,
+pa takve retke kodiraš jednom i kopiraš.</li>
+</ul>
+<p><strong>Tko kodira.</strong> U radu treba napisati tko je kodirao.
+Ako kodiraju dvije osobe, svaka ispunjava svoju kopiju datoteke, a
+slaganje (Cohenov kappa) izračunaš s
+<code>python agreement.py errors_coded_A.csv errors_coded_B.csv</code>.
+Skripta ispiše i retke u kojima se kodovi razlikuju, da ih zajedno
+razriješite. Ako želiš, mogu napraviti i prvi prijedlog kategorija koji
+ti onda provjeriš i ispraviš. Tada ćemo to tako i opisati u radu.</p>
+<h2 id="što-mi-poslati">10. Što mi poslati</h2>
+<p>Kad su svi modeli gotovi, zapakiraj i pošalji:</p>
+<ol type="1">
+<li>cijelu mapu <code>results</code>,</li>
+<li><code>results_tables.md</code>, <code>results_stats.md</code> i
+<code>paper_tables.md</code>,</li>
+<li>kodiranu datoteku pogrešaka (<code>.csv</code> ili
+<code>.xlsx</code>),</li>
+<li>verziju PostgreSQL-a (<code>psql --version</code>),</li>
+<li>za svaki model: preko čega si ga pozvala (izravno ili preko
+OpenRoutera) i jesi li mijenjala neku postavku,</li>
+<li>tko je kodirao pogreške.</li>
+</ol>
+<p>U datotekama u mapi <code>results</code> nema API ključeva. Ključevi
+su samo u <code>postavke.ps1</code> / <code>postavke.sh</code>, a te
+datoteke ne šalji.</p>
+<p>Ja onda iz toga upišem brojke u tablice 3–6, napišem 4. poglavlje,
+5.1 i zaključak te uskladim sažetak.</p>
+<h2 id="anonimni-repozitorij-za-recenziju">11. Anonimni repozitorij za
+recenziju</h2>
+<p>U repozitorij ide mapa paketa bez <code>results/test.jsonl</code>,
+<code>postavke.ps1</code>, <code>postavke.sh</code> i
+<code>models.json</code>. Prije postavljanja pokreni:</p>
+<pre><code>python check_anonymity.py --words &quot;Prezime,Fakultet,Grad&quot;</code></pre>
+<p>Riječi koje traže tvoje ime i ustanovu upisuješ samo u naredbu (ili u
+lokalnu datoteku <code>anonymity_words.txt</code>, koja ne ide u
+repozitorij), jer sama skripta ide u repozitorij. Skripta traži i e-mail
+adrese, datoteke koje se ne smiju dijeliti i autora u metapodacima
+<code>.docx</code>/<code>.pdf</code> datoteka, pa njome provjeri i PDF
+rada: <code>python check_anonymity.py --words "..." ../rad.pdf</code>.
+Za recenziju koristi anonimnu poveznicu (npr. Anonymous GitHub,
+anonymous.4open.science). Ključ anonimizacije i izvorna baza nikad ne
+idu u repozitorij.</p>
+<h2 id="česti-problemi">Česti problemi</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poruka</th>
+<th>Rješenje</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>psql</code> / <code>createdb</code> nije prepoznat</td>
+<td>PostgreSQL <code>bin</code> nije u PATH-u, vidi 1. korak</td>
+</tr>
+<tr class="even">
+<td><code>password authentication failed for user "postgres"</code></td>
+<td>Kriva lozinka u postavkama, ili postavke nisu učitane u ovom
+prozoru</td>
+</tr>
+<tr class="odd">
+<td><code>database "worldcist" already exists</code></td>
+<td><code>dropdb worldcist</code> pa ponovno 3. korak</td>
+</tr>
+<tr class="even">
+<td><code>data/store.csv: No such file or directory</code></td>
+<td><code>psql</code> nije pokrenut iz mape paketa. Prebaci se u mapu i
+ponovi cijeli 3. korak</td>
+</tr>
+<tr class="odd">
+<td><code>ModuleNotFoundError: No module named 'psycopg2'</code> (ili
+<code>'openai'</code>)</td>
+<td><code>python -m pip install -r requirements.txt</code></td>
+</tr>
+<tr class="even">
+<td><code>KeyError: 'OPENAI_API_KEY'</code> (ili drugi ključ)</td>
+<td>Ključ nije postavljen u ovom prozoru. Učitaj postavke</td>
+</tr>
+<tr class="odd">
+<td><code>Error code: 401</code></td>
+<td>Kriv ključ</td>
+</tr>
+<tr class="even">
+<td><code>Error code: 402</code> ili poruka o kreditu</td>
+<td>Nadoplati kredit pa pokreni istu naredbu</td>
+</tr>
+<tr class="odd">
+<td><code>Error code: 404</code> ili <code>model not found</code></td>
+<td>Kriv naziv modela ili kriv <code>--base-url</code></td>
+</tr>
+<tr class="even">
+<td><code>RateLimitError, waiting … s and retrying</code></td>
+<td>Nije greška, skripta čeka i nastavlja</td>
+</tr>
+<tr class="odd">
+<td>Puno <code>no_sql</code>, <code>finish_reason</code> je
+<code>"length"</code></td>
+<td>Obriši <code>results/&lt;model&gt;.jsonl</code> i pokreni s
+<code>--max-tokens 32000</code></td>
+</tr>
+<tr class="even">
+<td>Hrvatska slova su krivo prikazana u bazi</td>
+<td>Baza nije u UTF-8. <code>dropdb worldcist</code> pa ponovi 3. korak
+točno s <code>createdb -E UTF8 -T template0 worldcist</code></td>
+</tr>
+<tr class="odd">
+<td><code>validate_gold.py</code> ne završi s
+<code>ALL CONSISTENT</code></td>
+<td>Pošalji mi cijeli ispis</td>
+</tr>
+</tbody>
+</table>
+<p>Ako zapneš na nečemu čega ovdje nema, pošalji mi naredbu i cijelu
+poruku o pogrešci.</p>
+<h2 id="što-je-novo-u-ovoj-verziji-paketa-23.-11.-2026.">Što je novo u
+ovoj verziji paketa (23. 11. 2026.)</h2>
+<ul>
+<li><code>check_setup.py</code>: provjera svega prije pokretanja modela,
+bez API poziva.</li>
+<li><code>models.example.json</code> i <code>run_all.py</code>: svi
+modeli jednom naredbom, s istim postavkama u probnom i punom
+prolazu.</li>
+<li><code>stats.py</code>: intervali pouzdanosti, McNemar po modelu, GEE
+regresija, odrezani odgovori i Tablice 3–6 u obliku za rad
+(<code>paper_tables.md</code>); <code>--coded</code> dodaje ručne
+kategorije u Tablicu 6.</li>
+<li><code>agreement.py</code>: Cohenov kappa za dva kodera.</li>
+<li><code>check_anonymity.py</code>: provjera paketa i PDF-a prije
+slanja recenzentima.</li>
+<li><code>reader_role.sql</code> i varijabla
+<code>WORLDCIST_READER_ROLE</code>: neobavezna uloga koja čita samo tri
+sheme.</li>
+<li><code>tests/test_core.py</code>: testovi bodovanja, izdvajanja
+SQL-a, McNemarova testa i kappe.</li>
+<li><code>.gitignore</code> za repozitorij.</li>
+</ul>
+<h2 id="što-se-mijenjalo-u-odnosu-na-prvu-verziju-paketa">Što se
+mijenjalo u odnosu na prvu verziju paketa</h2>
+<ul>
+<li>60 pitanja umjesto 30 (Q01–Q20 jednostavna, Q21–Q40 srednja, Q41–Q60
+teška).</li>
+<li>Ograničenje izlaza je 16.000 tokena umjesto 2.000, da se modelima
+koji razmišljaju ne odreže odgovor. Rad je usklađen.</li>
+<li><code>run_experiment.py</code>: ponavlja pozive nakon ograničenja
+broja poziva i pogrešaka poslužitelja; stane nakon 5 neuspjelih poziva
+zaredom; ima <code>--questions</code> za probni prolaz i
+<code>--extra</code> za posebne postavke; zapisuje poslane postavke i
+<code>finish_reason</code>.</li>
+<li><code>analyze.py</code>: dodana tablica <em>Run details</em>; u
+datoteci za kodiranje su sad i tekst pitanja i referentni upit.</li>
+<li>SQL skripte postavljaju UTF-8 i staju na prvoj pogrešci.</li>
+</ul>
+<h2
+id="rezultati-pokretanja-od-27.-11.-2026.-i-skripte-za-analizu">Rezultati
+pokretanja od 27. 11. 2026. i skripte za analizu</h2>
+<ul>
+<li><code>results/</code>, <code>logs/</code>: sirovi izlazi 3.780
+pokretanja; <code>results_tables.md</code>,
+<code>results_stats.md</code>, <code>paper_tables.md</code>.</li>
+<li><code>precode_errors.py</code> daje PRIJEDLOG kategorija pogrešaka u
+<code>errors_precoded.csv</code> (stupac <code>rule</code> kaže zašto).
+Dvije nove podvrste kategorije misc: <code>zero_fill</code> (dodane
+prazne grupe s nulom) i <code>returns_excluded</code> (izostavljeni
+povrati kod “prodano”). Pregledaj i ispravi stupac s kategorijom, pa
+ponovno pokreni
+<code>python stats.py --coded errors_precoded.csv</code>.</li>
+<li><code>verify_alt.py</code> provjerava povrate izvršavanjem,
+<code>verify_paper_numbers.py</code> ponovno računa brojke iz rada.</li>
+<li><code>inspect_q.py Q04 datavault</code> pokazuje pitanje, točan upit
+i najčešće pogrešne upite.</li>
+</ul>
+</body>
+</html>

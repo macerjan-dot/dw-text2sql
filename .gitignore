@@ -1,0 +1,8 @@
+postavke.ps1
+postavke.sh
+models.json
+anonymity_words.txt
+results/test.jsonl
+__pycache__/
+.pytest_cache/
+*.pyc

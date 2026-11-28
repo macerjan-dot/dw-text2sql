@@ -1,0 +1,8 @@
+psycopg2-binary
+openai
+pillow
+# optional: GEE check in stats.py, reading .xlsx coding files, tests
+pandas
+statsmodels
+openpyxl
+pytest

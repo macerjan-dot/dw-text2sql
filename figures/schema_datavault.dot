@@ -1,0 +1,45 @@
+digraph datavault {
+graph [rankdir=TB, nodesep=0.08, ranksep=0.3, fontname="Helvetica", fontsize=14, labelloc=t, label="(c) Data Vault 2.0  (20 tables)", dpi=300];
+node [fontname="Helvetica", fontsize=10, margin="0.08,0.04"];
+edge [arrowsize=0.6, color="#555555"];
+"hub_cashier" [label="hub_cashier\n5 col." shape=box style="filled,bold" fillcolor="#bfbfbf"];
+"hub_product" [label="hub_product\n5 col." shape=box style="filled,bold" fillcolor="#bfbfbf"];
+"hub_receipt" [label="hub_receipt\n5 col." shape=box style="filled,bold" fillcolor="#bfbfbf"];
+"hub_store" [label="hub_store\n4 col." shape=box style="filled,bold" fillcolor="#bfbfbf"];
+"hub_supplier" [label="hub_supplier\n4 col." shape=box style="filled,bold" fillcolor="#bfbfbf"];
+"link_cashier_store" [label="link_cashier_store\n5 col." shape=box style="filled,diagonals" fillcolor="#e0e0e0"];
+"link_product_store" [label="link_product_store\n5 col." shape=box style="filled,diagonals" fillcolor="#e0e0e0"];
+"link_product_supplier" [label="link_product_supplier\n5 col." shape=box style="filled,diagonals" fillcolor="#e0e0e0"];
+"link_receipt_cashier" [label="link_receipt_cashier\n5 col." shape=box style="filled,diagonals" fillcolor="#e0e0e0"];
+"link_receipt_line" [label="link_receipt_line\n6 col." shape=box style="filled,diagonals" fillcolor="#e0e0e0"];
+"link_receipt_store" [label="link_receipt_store\n5 col." shape=box style="filled,diagonals" fillcolor="#e0e0e0"];
+"ref_calendar" [label="ref_calendar\n9 col." shape=note style=filled fillcolor="#f2f2f2"];
+"ref_day_part" [label="ref_day_part\n2 col." shape=note style=filled fillcolor="#f2f2f2"];
+"ref_tax_group" [label="ref_tax_group\n2 col." shape=note style=filled fillcolor="#f2f2f2"];
+"sat_cashier" [label="sat_cashier\n5 col." shape=box style="rounded,filled" fillcolor="#ffffff"];
+"sat_product" [label="sat_product\n9 col." shape=box style="rounded,filled" fillcolor="#ffffff"];
+"sat_receipt" [label="sat_receipt\n6 col." shape=box style="rounded,filled" fillcolor="#ffffff"];
+"sat_receipt_line" [label="sat_receipt_line\n9 col." shape=box style="rounded,filled" fillcolor="#ffffff"];
+"sat_store" [label="sat_store\n5 col." shape=box style="rounded,filled" fillcolor="#ffffff"];
+"sat_supplier" [label="sat_supplier\n7 col." shape=box style="rounded,filled" fillcolor="#ffffff"];
+"hub_cashier" -> "link_cashier_store" [dir=back];
+"hub_store" -> "link_cashier_store" [dir=back];
+"hub_product" -> "link_product_store" [dir=back];
+"hub_store" -> "link_product_store" [dir=back];
+"hub_product" -> "link_product_supplier" [dir=back];
+"hub_supplier" -> "link_product_supplier" [dir=back];
+"link_receipt_cashier" -> "hub_cashier";
+"link_receipt_cashier" -> "hub_receipt";
+"link_receipt_line" -> "hub_product";
+"link_receipt_line" -> "hub_receipt";
+"link_receipt_store" -> "hub_receipt";
+"link_receipt_store" -> "hub_store";
+"hub_cashier" -> "sat_cashier" [dir=back, minlen=2];
+"hub_product" -> "sat_product" [dir=back, minlen=2];
+"hub_receipt" -> "sat_receipt" [dir=back, minlen=2];
+"sat_receipt_line" -> "link_receipt_line";
+"hub_store" -> "sat_store" [dir=back, minlen=2];
+"hub_supplier" -> "sat_supplier" [dir=back, minlen=2];
+{rank=same; "hub_cashier" "hub_product" "hub_receipt" "hub_store" "hub_supplier"}
+{rank=same; "sat_receipt_line" "ref_calendar" "ref_day_part" "ref_tax_group"}
+}
