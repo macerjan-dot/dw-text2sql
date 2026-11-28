@@ -43,11 +43,11 @@ Percentages have one decimal. Check every number against results_tables.md befor
 | Execution error: other | 0 | 6 | 5 |
 | Timeout or no SQL | 2 | 0 | 0 |
 | All failed runs | 46 | 76 | 86 |
-| Coded: Schema linking | 0 | 19 | 3 |
+| Coded: Schema linking | 0 | 18 | 1 |
 | Coded: JOIN | 0 | 2 | 0 |
 | Coded: GROUP BY | 0 | 1 | 0 |
 | Coded: Nesting and set operations | 0 | 0 | 0 |
-| Coded: Invalid SQL | 0 | 5 | 5 |
+| Coded: Invalid SQL | 0 | 6 | 7 |
 | Coded: Fan-out | 0 | 0 | 0 |
 | Coded: Wrong hierarchy level | 0 | 0 | 0 |
 | Coded: Miscellaneous | 2 | 2 | 0 |

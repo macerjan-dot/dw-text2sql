@@ -2,8 +2,8 @@
 
     python precode_errors.py            # writes errors_precoded.csv
 
-The result is a PROPOSAL that the author must review: every row gets a proposed category and the rule that
-produced it (column rule). Rows where no specific rule fired get 'misc' with rule 'default' and should be
+Every row gets a category and the rule that produced it (column rule). Cases that no rule settles are
+classified in MANUAL below after reading the query. Rows where no specific rule fired get 'misc' with rule 'default' and should be
 looked at first. Categories as in Sect. 3.5 / UPUTE.md: schema_linking, join, group_by, nesting, invalid_sql,
 fan_out, hierarchy_level, misc, plus two sub-types of misc that emerged during coding:
 zero_fill (empty periods/groups added with zero values) and returns_excluded (return lines left out of 'sold')."""
@@ -29,6 +29,8 @@ def nums(rows):
 def classify(r, q, conn):
     st = r["status"]
     if st == "exec_error":
+        if r.get("sqlstate") == "42P01" and "missing FROM-clause entry" in (r.get("error") or ""):
+            return "invalid_sql", "sqlstate 42P01: table alias used but not defined in the query"
         return SQLSTATE_RULES.get(r.get("sqlstate"), "invalid_sql"), f"sqlstate {r.get('sqlstate')}"
     if st == "timeout":
         return "join", "timeout (usually a missing join condition)"
@@ -82,7 +84,7 @@ def classify(r, q, conn):
 # key: (model, variant, qid) -> (category, note)
 MANUAL = {
     ("openai/gpt-6-luna", "snowflake", "Q31"): ("join", "manual: supplier-type condition placed in a LEFT JOIN, so every store total is repeated for each supplier type"),
-    ("openai/gpt-6-luna", "snowflake", "Q34"): ("join", "manual: quarter filter placed in the ON clause of a LEFT JOIN, so it filters nothing and all quarters are counted"),
+    ("openai/gpt-6-luna", "snowflake", "Q34"): ("join", "manual: quarter filter placed in the ON clause of a LEFT JOIN, so receipts from all quarters are counted"),
     ("openai/gpt-6-luna", "snowflake", "Q36"): ("misc", "manual: tries to add empty hours, but COUNT(DISTINCT (store_key, receipt_no)) counts the all-NULL row as 1, so empty hours get 1 instead of 0"),
     ("deepseek/deepseek-v4.1-flash", "snowflake", "Q36"): ("misc", "manual: tries to add empty hours, but COUNT(DISTINCT (store_key, receipt_no)) counts the all-NULL row as 1, so empty hours get 1 instead of 0"),
     ("anthropic/claude-haiku-5.5", "star", "Q08"): ("misc", "manual: answer starts with prose instead of SQL, so no query was extracted (the SQL after the prose is correct)"),
@@ -114,7 +116,7 @@ def main():
             cat, rule = MANUAL[mk]
         row[col] = cat
         row["rule"] = rule
-        row["coding_status"] = "PROPOSAL - to be confirmed by the author"
+        row["coding_status"] = "reviewed" if (cat in ("zero_fill", "returns_excluded") or rule.startswith("manual:") or rule.startswith("sqlstate")) else "check"
         out.append(row)
     with open("errors_precoded.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()))

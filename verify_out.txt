@@ -14,7 +14,7 @@ Q04 4.8 {0}
 Q36 66.7 {0}
 dv01 fails 30 of which Q04/Q36 27 questions 10
 trunc 1 failed 208
-Counter({'returns_excluded': 103, 'zero_fill': 66, 'schema_linking': 22, 'invalid_sql': 10, 'misc': 4, 'join': 2, 'group_by': 1}) 208
+Counter({'returns_excluded': 103, 'zero_fill': 66, 'schema_linking': 19, 'invalid_sql': 13, 'misc': 4, 'join': 2, 'group_by': 1}) 208
 sol alt 71 sol fails 71
 deepseek sf year 17
-sonnet invalid 10 10
+sonnet invalid 10 13
