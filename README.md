@@ -15,6 +15,9 @@ Replication package for the paper "Star, Snowflake, or Data Vault? The Impact of
 | `analyze.py` -> `results_tables.md` | Accuracy tables and run details (model identifiers, settings, tokens) |
 | `stats.py` -> `results_stats.md`, `paper_tables.md` | McNemar tests, GEE, cluster-bootstrap CIs, sensitivity analysis |
 | `precode_errors.py` -> `errors_precoded.csv` | Rule-based pre-classification of failed runs plus manual review (column `rule`) |
+| `extra_analyses.py` -> `extra_analyses_out.txt` | Post-hoc robustness checks (leave one model or question out, discordant pairs by question) and token counts by variant |
+| `clarified/` | Post-hoc follow-up: the four 'products sold' questions with an explicit definition of returns (runs, re-scoring, analysis and real spend; see `clarified/README.md`) |
+| `second_coder/` | Blind sample of 59 failed runs for a second coder; agreement with `agreement.py` |
 | `verify_alt.py`, `verify_paper_numbers.py` | Re-execution checks of the alternative readings and of the numbers in the paper |
 | `figures/` | Diagrams of all three variants |
 | `openrouter_models_snapshot.json` | Model metadata on the run date |

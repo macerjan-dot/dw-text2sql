@@ -1,0 +1,101 @@
+
+== STRICT: discordant pairs by question ==
+Star vs Snowflake: b=10 from 10 questions {'Q03': 1, 'Q04': 1, 'Q19': 1, 'Q21': 1, 'Q28': 1, 'Q36': 1, 'Q38': 1, 'Q44': 1, 'Q54': 1, 'Q60': 1}; c=0 from 0 q {}
+Star vs Data Vault: b=15 from 7 questions {'Q03': 1, 'Q04': 4, 'Q21': 1, 'Q30': 2, 'Q36': 1, 'Q39': 2, 'Q42': 4}; c=0 from 0 q {}
+Snowflake vs Data Vault: b=12 from 5 questions {'Q03': 1, 'Q04': 3, 'Q30': 2, 'Q39': 2, 'Q42': 4}; c=7 from 7 q {'Q03': 1, 'Q19': 1, 'Q28': 1, 'Q38': 1, 'Q44': 1, 'Q54': 1, 'Q60': 1}
+== STRICT: leave-one-model-out pooled McNemar ==
+Star vs Snowflake: significant in 6/7 drops; worst drop deepseek-v4.1-flash b=4 c=0 p=0.1250
+    claude-haiku-5.5 9 0 0.0039
+    claude-sonnet-5.5 9 0 0.0039
+    deepseek-v4.1-flash 4 0 0.1250
+    gemini-3.8-flash 10 0 0.0020
+    gemini-4-hydrogen 10 0 0.0020
+    gpt-6-luna 8 0 0.0078
+    gpt-6.2-sol 10 0 0.0020
+Star vs Data Vault: significant in 7/7 drops; worst drop deepseek-v4.1-flash b=11 c=0 p=0.0010
+    claude-haiku-5.5 14 0 0.0001
+    claude-sonnet-5.5 12 0 0.0005
+    deepseek-v4.1-flash 11 0 0.0010
+    gemini-3.8-flash 15 0 < 0.0001
+    gemini-4-hydrogen 12 0 0.0005
+    gpt-6-luna 11 0 0.0010
+    gpt-6.2-sol 15 0 < 0.0001
+Snowflake vs Data Vault: significant in 0/7 drops; worst drop gemini-4-hydrogen b=9 c=7 p=0.8036
+    claude-haiku-5.5 12 7 0.3593
+    claude-sonnet-5.5 9 6 0.6072
+    deepseek-v4.1-flash 8 1 0.0391
+    gemini-3.8-flash 12 7 0.3593
+    gemini-4-hydrogen 9 7 0.8036
+    gpt-6-luna 10 7 0.6291
+    gpt-6.2-sol 12 7 0.3593
+== STRICT: leave-one-question-out pooled McNemar ==
+Star vs Snowflake: significant in 60/60; worst drop ('Q03', 9, 0, 0.00390625)
+Star vs Data Vault: significant in 60/60; worst drop ('Q04', 11, 0, 0.0009765625)
+Snowflake vs Data Vault: significant in 0/60; worst drop ('Q42', 8, 7, 1.0)
+
+== LENIENT: discordant pairs by question ==
+Star vs Snowflake: b=7 from 7 questions {'Q03': 1, 'Q19': 1, 'Q28': 1, 'Q38': 1, 'Q44': 1, 'Q54': 1, 'Q60': 1}; c=0 from 0 q {}
+Star vs Data Vault: b=1 from 1 questions {'Q03': 1}; c=0 from 0 q {}
+Snowflake vs Data Vault: b=1 from 1 questions {'Q03': 1}; c=7 from 7 q {'Q03': 1, 'Q19': 1, 'Q28': 1, 'Q38': 1, 'Q44': 1, 'Q54': 1, 'Q60': 1}
+== LENIENT: leave-one-model-out pooled McNemar ==
+Star vs Snowflake: significant in 5/7 drops; worst drop deepseek-v4.1-flash b=1 c=0 p=1.0000
+    claude-haiku-5.5 7 0 0.0156
+    claude-sonnet-5.5 6 0 0.0312
+    deepseek-v4.1-flash 1 0 1.0000
+    gemini-3.8-flash 7 0 0.0156
+    gemini-4-hydrogen 7 0 0.0156
+    gpt-6-luna 7 0 0.0156
+    gpt-6.2-sol 7 0 0.0156
+Star vs Data Vault: significant in 0/7 drops; worst drop claude-haiku-5.5 b=1 c=0 p=1.0000
+    claude-haiku-5.5 1 0 1.0000
+    claude-sonnet-5.5 0 0 1.0000
+    deepseek-v4.1-flash 1 0 1.0000
+    gemini-3.8-flash 1 0 1.0000
+    gemini-4-hydrogen 1 0 1.0000
+    gpt-6-luna 1 0 1.0000
+    gpt-6.2-sol 1 0 1.0000
+Snowflake vs Data Vault: significant in 0/7 drops; worst drop deepseek-v4.1-flash b=1 c=1 p=1.0000
+    claude-haiku-5.5 1 7 0.0703
+    claude-sonnet-5.5 0 6 0.0312
+    deepseek-v4.1-flash 1 1 1.0000
+    gemini-3.8-flash 1 7 0.0703
+    gemini-4-hydrogen 1 7 0.0703
+    gpt-6-luna 1 7 0.0703
+    gpt-6.2-sol 1 7 0.0703
+== LENIENT: leave-one-question-out pooled McNemar ==
+Star vs Snowflake: significant in 53/60; worst drop ('Q03', 6, 0, 0.03125)
+Star vs Data Vault: significant in 0/60; worst drop ('Q01', 1, 0, 1.0)
+Snowflake vs Data Vault: significant in 0/60; worst drop ('Q19', 1, 6, 0.125)
+
+== tokens and latency by variant ==
+star: n=1260 prompt mean 1174 median 1049; completion mean 484 median 299; latency median 3.11 mean 4.21
+snowflake: n=1260 prompt mean 1471 median 1301; completion mean 557 median 375; latency median 3.30 mean 4.47
+datavault: n=1260 prompt mean 2578 median 2334; completion mean 935 median 712; latency median 4.83 mean 6.35
+per model mean completion tokens star/snow/dv and prompt tokens
+anthropic/claude-haiku-5.5 [(1629, 459, 2.25), (2120, 568, 2.57), (3630, 934, 3.92)]
+anthropic/claude-sonnet-5.5 [(1629, 225, 1.73), (2120, 246, 1.72), (3630, 532, 4.12)]
+deepseek/deepseek-v4.1-flash [(968, 655, 2.2), (1177, 717, 3.18), (2086, 1501, 6.21)]
+google/gemini-3.8-flash [(1051, 893, 5.45), (1303, 1068, 6.96), (2339, 1624, 10.52)]
+google/gemini-4-hydrogen [(1078, 808, 4.9), (1323, 899, 5.55), (2346, 1308, 8.25)]
+openai/gpt-6-luna [(930, 238, 3.92), (1128, 278, 3.23), (2008, 474, 4.14)]
+openai/gpt-6.2-sol [(930, 109, 2.31), (1128, 125, 2.7), (2008, 169, 3.13)]
+completion ratio DV/star, SF/star per model:
+anthropic/claude-haiku-5.5 2.04 1.24
+anthropic/claude-sonnet-5.5 2.36 1.09
+deepseek/deepseek-v4.1-flash 2.29 1.09
+google/gemini-3.8-flash 1.82 1.20
+google/gemini-4-hydrogen 1.62 1.11
+openai/gpt-6-luna 1.99 1.17
+openai/gpt-6.2-sol 1.55 1.14
+
+== summary for the paper ==
+runs without token counts: 0 of 3780
+prompt_tokens snowflake/star per-model ratio: min 1.21 max 1.30; pooled ratio 1.25
+prompt_tokens datavault/star per-model ratio: min 2.16 max 2.23; pooled ratio 2.20
+completion_tokens snowflake/star per-model ratio: min 1.09 max 1.24; pooled ratio 1.15
+completion_tokens datavault/star per-model ratio: min 1.55 max 2.36; pooled ratio 1.93
+models with median latency DV > star: 7 of 7
+models with mean output tokens DV > SF > star: 7
+total tokens per variant (in, out): {'star': (1478653, 609847), 'snowflake': (1853828, 702107), 'datavault': (3248422, 1177649)}
+strict star-DV discordant pairs from Q04/Q30/Q39/Q42: 12
+strict star-SF discordant pairs from DeepSeek: 6

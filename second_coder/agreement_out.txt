@@ -1,0 +1,3 @@
+rows coded by both: 59  raw agreement: 96.6%  Cohen's kappa: 0.957
+  disagreement deepseek/deepseek-v4.1-flash snowflake Q36 1 misc vs zero_fill
+  disagreement openai/gpt-6-luna snowflake Q36 3 misc vs zero_fill
